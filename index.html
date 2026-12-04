@@ -309,6 +309,7 @@ html,body{background:#FFF6EA;color:#141414}
 #modos #pausa{width:46px}
 #modos button.on{background:#141414;border-color:#141414;color:#fff}
 #modos button:focus-visible{outline:3px solid #F84E00;outline-offset:2px}
+.tab{width:172px}#modos .md{width:150px}#modos #mP{width:178px;font-size:15px}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes bob{to{transform:translateY(-7px)}}
 @keyframes leg{0%{transform:rotate(34deg)}100%{transform:rotate(-34deg)}}
@@ -355,7 +356,7 @@ html,body{background:#FFF6EA;color:#141414}
 <div class="card mini abs" style="top:814px"><label>NÚMERO DE VENDAS</label><div id="nVendas"></div></div>
 <div class="card mini abs" style="top:935px"><label>VENDAS NO DIA</label><div id="nDia"></div></div>
 
-<div id="race" class="card abs"><div class="head" id="tabs"><button class="tab">CICLO 1<small>01 a 10/12</small></button><button class="tab">CICLO 2<small>11 a 20/12</small></button><button class="tab">CICLO 3<small>21 a 31/12</small></button></div><div id="lanes"></div><div id="flag"></div><div id="modos"><button class="md on" id="mV">VENDEDORES<small>meta 70 mil</small></button><button class="md" id="mP">PRÉ-VENDAS<small id="mPm">meta 90 mil</small></button><button id="pausa" title="Pausar alternância" aria-label="Pausar alternância"></button></div></div>
+<div id="race" class="card abs"><div class="head" id="tabs"><button class="tab">CICLO 1<small>01 a 10/12</small></button><button class="tab">CICLO 2<small>11 a 20/12</small></button><button class="tab">CICLO 3<small>21 a 31/12</small></button></div><div id="lanes"></div><div id="flag"></div><div id="modos"><button class="md on" id="mV">VENDEDORES<small>meta 70 mil</small></button><button class="md" id="mP">PRÉ-VENDEDORES<small id="mPm">meta 90 mil</small></button><button id="pausa" title="Pausar alternância" aria-label="Pausar alternância"></button></div></div>
 
 <div id="pod" class="card abs"><svg id="spot" viewBox="-100 -100 200 200"></svg><div class="head" style="position:relative">PÓDIO <b id="podT">VENDEDORES</b></div><div id="podium"></div></div>
 
@@ -460,7 +461,7 @@ function boneco(n){
     '<g class="braco"><path d="M61 13L74 24L85 17" fill="none" stroke="#F84E00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="86" cy="16" r="5" fill="#c98a62"/></g>'+
     '<path d="M40 13L31 22" stroke="#F84E00" stroke-width="8" stroke-linecap="round"/></svg>';
   var cabeca=c?'<img class="cab" src="'+c.src+'" alt="" style="width:'+w+'px;left:'+(52-w/2)+'px">':'<div class="semfoto">'+avatar(n,58)+'</div>';
-  return corpo+cabeca+hat(c?50:44,c?29:33,c?-3:-8);
+  return corpo+cabeca+hat(46,30,-14);
 }
 var lanes={};
 var LUZES=[[48,188],[76,181],[170,186],[144,189],[102,146],[66,164],[160,166],[84,128],[122,132],[148,124],[60,190],[178,190],[98,108],[134,104],[72,138],[112,90],[90,74],[130,76],[104,56],[117,42]];
@@ -512,7 +513,7 @@ function render(){
   $('tDemo').textContent=demo?'Sair do exemplo e usar dados reais':'Ver dados de exemplo';
   $('mV').className='md'+(modo==='v'?' on':'');$('mP').className='md'+(modo==='p'?' on':'');
   $('mPm').textContent='meta '+METAPRE[atual]/1000+' mil';
-  $('podT').textContent=modo==='p'?'PRÉ-VENDAS':'VENDEDORES';
+  $('podT').textContent=modo==='p'?'PRÉ-VENDEDORES':'VENDEDORES';
   $('list').innerHTML=sales.map(function(s,i){return '<li><span>'+s.data.slice(8)+'/'+s.data.slice(5,7)+' · '+s.v+' · '+brl(s.valor)+'</span><button class="s" data-i="'+i+'">excluir</button></li>'}).reverse().join('')||'<li>Nenhuma venda ainda.</li>';
 }
 
@@ -634,7 +635,7 @@ function selo(){
     t='VENDAS AO VIVO';
     if(sinc){var d=new Date(new Date(sinc).getTime()-3*36e5);t='SINCRONIZADO '+dois(d.getUTCDate())+'/'+dois(d.getUTCMonth()+1)+' ÀS '+dois(d.getUTCHours())+':'+dois(d.getUTCMinutes())}
   }
-  if(modo==='p'&&!preOk)t='PRÉ-VENDAS AINDA SEM DADOS';
+  if(modo==='p'&&!preOk)t='PRÉ-VENDEDORES: SEM DADOS';
   if(falhou)t='SEM CONEXÃO · TENTANDO DE NOVO';
   $('demo').textContent=t;$('demo').style.display='block';
 }
